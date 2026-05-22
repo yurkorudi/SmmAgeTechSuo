@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="metrics">
+  <div class="metric">
+    <span>Всього тікетів</span>
+    <strong>{{ totals.tickets }}</strong>
+  </div>
+  <div class="metric">
+    <span>Клієнтів</span>
+    <strong>{{ totals.clients }}</strong>
+  </div>
+  <div class="metric">
+    <span>Нові</span>
+    <strong>{{ totals.new }}</strong>
+  </div>
+  <div class="metric">
+    <span>В роботі</span>
+    <strong>{{ totals.in_progress }}</strong>
+  </div>
+  <div class="metric">
+    <span>Виконані</span>
+    <strong>{{ totals.done }}</strong>
+  </div>
+</section>
+
+<section class="split">
+  <div>
+    <div class="section-head">
+      <h1>Останні тікети</h1>
+      <a href="{{ url_for('tickets_page') }}">Всі тікети</a>
+    </div>
+    {% include "partials/ticket_table.html" %}
+  </div>
+
+  <aside>
+    <div class="section-head">
+      <h2>Клієнти за {{ current_month }}</h2>
+    </div>
+    <div class="panel">
+      {% if stats %}
+        {% for client_name, count in stats %}
+          <div class="stat-row">
+            <span>{{ client_name }}</span>
+            <strong>{{ count }}</strong>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="empty">Поки немає тікетів за цей місяць.</p>
+      {% endif %}
+    </div>
+
+    <div class="section-head side-section">
+      <h2>Категорії</h2>
+    </div>
+    <div class="panel">
+      {% if category_stats %}
+        {% for category, count in category_stats %}
+          <div class="stat-row">
+            <span>{{ category }}</span>
+            <strong>{{ count }}</strong>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="empty">Даних ще немає.</p>
+      {% endif %}
+    </div>
+
+    <div class="section-head side-section">
+      <h2>Типи звернень</h2>
+    </div>
+    <div class="panel">
+      {% if subcategory_stats %}
+        {% for subcategory, count in subcategory_stats %}
+          <div class="stat-row">
+            <span>{{ subcategory }}</span>
+            <strong>{{ count }}</strong>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="empty">Даних ще немає.</p>
+      {% endif %}
+    </div>
+  </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="section-head">
+  <h1>Клієнти</h1>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Клієнт</th>
+        <th>Telegram</th>
+        <th>Сайт</th>
+        <th>Створено</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for client in clients %}
+        <tr>
+          <td>{{ client.name }}</td>
+          <td>{{ "@" ~ client.username if client.username else client.telegram_id }}</td>
+          <td>{{ client.site_url or "-" }}</td>
+          <td>{{ client.created_at|datetime_label }}</td>
+        </tr>
+      {% else %}
+        <tr>
+          <td colspan="4" class="empty">Клієнтів ще немає.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

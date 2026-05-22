@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmmAge Tech Support</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="brand">SmmAge Tech Support</div>
+      <div class="muted">Тікети клієнтів і статистика підтримки</div>
+    </div>
+    <nav class="nav">
+      <a href="{{ url_for('dashboard') }}">Огляд</a>
+      <a href="{{ url_for('tickets_page') }}">Тікети</a>
+      <a href="{{ url_for('clients_page') }}">Клієнти</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
